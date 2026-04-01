@@ -1,0 +1,5 @@
+policy_id,policy_title,section,content
+POL-1001,Política de Viagens e Despesas,Recibos e prazos,Os colaboradores devem enviar recibos de viagem em até dez dias úteis após a data da despesa. Gastos acima de mil dólares exigem aprovação do gestor antes do reembolso.
+POL-1002,Política de Segurança da Informação,Revisão de acesso privilegiado,Contas privilegiadas devem usar autenticação multifator e os acessos devem ser revisados trimestralmente pelo responsável do sistema.
+POL-1003,Política de Risco de Terceiros,Onboarding de fornecedores,Fornecedores com acesso a dados de clientes devem concluir a diligência de segurança antes do onboarding e assinar o acordo de proteção de dados aprovado.
+POL-1004,Política de Retenção de Registros,Documentação de clientes,Registros operacionais de clientes devem ser mantidos pelo prazo legal aplicável e eliminados com segurança após o término da obrigação de retenção.

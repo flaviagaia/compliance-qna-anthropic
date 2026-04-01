@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 import pandas as pd
 
@@ -41,5 +42,13 @@ def ensure_policy_csv(base_dir: str | Path) -> Path:
     raw_dir = base_path / "data" / "raw"
     raw_dir.mkdir(parents=True, exist_ok=True)
     csv_path = raw_dir / "policy_corpus.csv"
-    build_policy_corpus().to_csv(csv_path, index=False)
+    dataframe = build_policy_corpus()
+    with NamedTemporaryFile("w", suffix=".csv", delete=False, dir=raw_dir, encoding="utf-8") as tmp_file:
+        temp_path = Path(tmp_file.name)
+    try:
+        dataframe.to_csv(temp_path, index=False)
+        temp_path.replace(csv_path)
+    finally:
+        if temp_path.exists():
+            temp_path.unlink()
     return csv_path
