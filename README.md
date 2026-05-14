@@ -4,27 +4,7 @@
 
 `compliance-qna-anthropic` é um sistema de perguntas e respostas para políticas de compliance, com respostas ancoradas em trechos recuperados do corpus e rota opcional para modelos da Anthropic.
 
-### Storytelling técnico: o que é Anthropic e por que usar aqui
 
-A Anthropic é uma provedora de modelos de linguagem voltada a casos em que controle, segurança semântica e qualidade de instrução importam tanto quanto fluência textual. Em problemas de compliance, o desafio não é apenas responder bem; é responder com disciplina, deixando claro o que foi suportado pelo texto-base, o que é limitação do contexto disponível e onde seria necessária validação humana adicional.
-
-Esse projeto parte exatamente dessa premissa. Em vez de tratar o LLM como uma fonte autônoma de verdade, ele o posiciona como uma camada de síntese acima de uma etapa anterior de recuperação de evidências. O desenho técnico privilegia:
-
-- grounding em trechos concretos de política;
-- controle do contexto enviado ao modelo;
-- nota explícita de limitação;
-- fallback local reproduzível para desenvolvimento e validação offline.
-
-### Storytelling técnico: por que Anthropic faz sentido aqui
-
-Em cenários de compliance, a qualidade da resposta não depende apenas de “acertar” semanticamente. Ela depende de responder com cautela, grounding, rastreabilidade e limitação explícita. Esse tipo de caso combina bem com modelos da Anthropic, especialmente quando o objetivo é produzir respostas mais controladas, contextualizadas e apoiadas em evidências.
-
-O projeto foi estruturado para refletir esse cuidado:
-
-- primeiro recupera o contexto relevante;
-- depois monta a resposta a partir das políticas mais próximas;
-- sempre preserva uma nota de limitação;
-- mantém fallback local para execução sem API.
 
 ### Objetivo técnico
 
@@ -47,7 +27,7 @@ A execução padrão do projeto neste ambiente ocorre em `deterministic_fallback
 
 ### Como Anthropic é usado neste projeto
 
-O ponto de integração com a Anthropic está em [src/agent.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/compliance-qna-anthropic/src/agent.py). O fluxo é:
+O ponto de integração com a Anthropic está em [src/agent.py](src/agent.py). O fluxo é:
 
 1. a pergunta do usuário entra no sistema;
 2. o `retriever` seleciona os trechos mais aderentes do corpus;
@@ -76,15 +56,15 @@ Quando a chave não está disponível, o projeto continua útil para desenvolvim
 
 ### Topologia do projeto
 
-- [src/sample_data.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/compliance-qna-anthropic/src/sample_data.py)
+- [src/sample_data.py](src/sample_data.py)
   gera e persiste o corpus de políticas; a escrita do CSV é atômica para evitar leituras parciais durante execuções concorrentes;
-- [src/retrieval.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/compliance-qna-anthropic/src/retrieval.py)
+- [src/retrieval.py](src/retrieval.py)
   implementa a indexação lexical via `TfidfVectorizer(ngram_range=(1, 2))` e o ranqueamento por `cosine_similarity`;
-- [src/agent.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/compliance-qna-anthropic/src/agent.py)
+- [src/agent.py](src/agent.py)
   controla o roteamento entre fallback local e chamada à Anthropic, preservando o mesmo schema de saída;
-- [app.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/compliance-qna-anthropic/app.py)
+- [app.py](app.py)
   funciona como console de inspeção do resultado e das políticas de suporte;
-- [main.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/compliance-qna-anthropic/main.py)
+- [main.py](main.py)
   executa o pipeline e materializa o artefato final em JSON.
 
 ### Pipeline
@@ -181,7 +161,7 @@ The runtime is split into two layers:
 
 ### How Anthropic is used in this project
 
-The integration point lives in [src/agent.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/compliance-qna-anthropic/src/agent.py). The execution flow is:
+The integration point lives in [src/agent.py](src/agent.py). The execution flow is:
 
 1. the user submits a question;
 2. the retriever selects the most relevant policy excerpts;
@@ -202,15 +182,15 @@ When enabled, `runtime_mode` switches from `deterministic_fallback` to `anthropi
 
 ### Project topology
 
-- [src/sample_data.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/compliance-qna-anthropic/src/sample_data.py)
+- [src/sample_data.py](src/sample_data.py)
   corpus generation and atomic CSV persistence;
-- [src/retrieval.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/compliance-qna-anthropic/src/retrieval.py)
+- [src/retrieval.py](src/retrieval.py)
   lexical indexing with `TfidfVectorizer(ngram_range=(1, 2))` and similarity ranking;
-- [src/agent.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/compliance-qna-anthropic/src/agent.py)
+- [src/agent.py](src/agent.py)
   routing between local fallback and Anthropic runtime while preserving the same output schema;
-- [app.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/compliance-qna-anthropic/app.py)
+- [app.py](app.py)
   technical inspection UI;
-- [main.py](/Users/flaviagaia/Documents/CV_FLAVIA_CODEX/compliance-qna-anthropic/main.py)
+- [main.py](main.py)
   consolidated runner that writes the final JSON report.
 
 ### Output contract
